@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesquisa: Veículos de Nova Energia em Portugal - ICAR V23</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .progress-bar {
+            background-color: #e0e0e0;
+            height: 8px;
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            background-color: #4CAF50;
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            color: #1e3c72;
+            font-size: 20px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e8e8e8;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+        }
+        
+        .question-text {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .option {
+            padding: 12px 15px;
+            background-color: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .option:hover {
+            background-color: #e9ecef;
+            border-color: #1e3c72;
+        }
+        
+        .option.selected {
+            background-color: #e3f2fd;
+            border-color: #1e3c72;
+            color: #1e3c72;
+        }
+        
+        .checkbox-option, .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        input[type="checkbox"], input[type="radio"] {
+            width: 18px;
+            height: 18px;
+        }
+        
+        .text-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.2s ease;
+        }
+        
+        .text-input:focus {
+            outline: none;
+            border-color: #1e3c72;
+        }
+        
+        .required {
+            color: #e74c3c;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e8e8e8;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            background-color: #1e3c72;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        
+        .btn:hover {
+            background-color: #2a5298;
+        }
+        
+        .btn:disabled {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
+        }
+        
+        .btn-secondary {
+            background-color: #7f8c8d;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #95a5a6;
+        }
+        
+        .info-box {
+            background-color: #e8f4fd;
+            border-left: 4px solid #1e3c72;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        
+        .privacy-notice {
+            font-size: 14px;
+            color: #666;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .thank-you {
+            text-align: center;
+            padding: 50px 20px;
+        }
+        
+        .thank-you h2 {
+            color: #27ae60;
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Pesquisa: Veículos de Nova Energia em Portugal</h1>
+            <p>Ajuda-nos a compreender as necessidades dos consumidores portugueses</p>
+            <p><strong>Projeto ICAR V23</strong> • Maio 2026</p>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+        </div>
+        
+        <form id="surveyForm">
+            <!-- Seção 1: Informações do Participante -->
+            <div class="section" id="section1">
+                <h2 class="section-title">📋 Informações do Participante</h2>
+                
+                <div class="info-box">
+                    <p><strong>Importante:</strong> Esta pesquisa destina-se a residentes em Portugal que estejam a considerar a compra de um veículo nos próximos 12 meses. Todas as informações serão tratadas de forma confidencial.</p>
+                </div>
+                
+                <div class="question">
+                    <p class="question-text">1. Em que região de Portugal reside? <span class="required">*</span></p>
+                    <div class="options">
+                        <label class="option radio-option">
+                            <input type="radio" name="region" value="lisboa" required>
+                            Região de Lisboa
+                        </label>
+                        <label class="option radio-option">
+                            <input type="radio" name="region" value="porto">
+                            Região do Porto
+                        </label>
+                        <label class="option radio-option">
+                            <input type="radio" name="region" value="outra_cidade">
+                            Outra cidade portuguesa
+                        </label>
+                        <label class="option radio-option">
+                            <input type="radio" name="region" value="outra_regiao">
+                            Outra região de Portugal
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <p class="question-text">2. Qual é a sua idade? <span class="required">*</span></p>
+                    <div class="options">
+                        <label class="option radio-option">
+                            <input type="radio" name="age" value="18-25" required>
+                            18-25 anos
+                        </label>
+                        <label class="option radio-option">
+                            <input type="radio" name="age" value="26-35">
+                            26-35 anos
+                        </label>
+                        <label class="option radio-option">
+                            <input type="radio" name="age" value="36-45">
+                            36-45 anos
+                        </label>
+                        <label class="option radio-option">
+                            <input type="radio" name="age" value="46-55">
+                            46-55 anos
+                        </label>
+                        <label class="option radio-option">
+                            <input type="radio" name="age" value="56+">
+                            Mais de 56 anos
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <p class="question-text">3. Qual é o rendimento familiar anual aproximado? <span class="required">*</span></p>
+                    <div class="options">
+                        <label class="option radio-option">
+                            <input type="radio" name="income" value="<30000" required>
+                            Inferior a 30.000€
+                        </label>
+                        <label class="option radio-option">
+                            <input type="radio" name="income" value="30000-50000">
+                            30.000€ - 50.000€
+                        </label>
+                        <label class="option radio-option">
+                            <input type="radio" name="income" value="50000-80000">
+                            50.000€ - 80.000€
+                        </label>
+                        <label class="option radio-option">
+                            <input type="radio" name="income" value="80000-120000">
+                            80.000€ - 120.000€
+                        </label>
+                        <label class="option radio-option">
+                            <input type="radio" name="income" value=">120000">
+                            Superior a 120.000€
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <p class="question-text">4. Qual é a sua situação atual em relação a veículos? <span class="required">*</span></p>
+                    <div class="options">
+                        <label class="option radio-option">
+                            <input type="radio" name="vehicle_status" value="gasolina_diesel" required>
+                            Possuo veículo a gasolina/diesel
+                        </label>
+                        <label class="option radio-option">
+                            <input type="radio" name="vehicle_status" value="hibrido">
+                            Possuo veículo híbrido
+                        </label>
+                        <label class="option radio-option">
+                            <input type="radio" name="vehicle_status" value="eletrico">
+                            Possuo veículo elétrico
+                        </label>
+                        <label class="option radio-option">
+                            <input type="radio" name="vehicle_status" value="sem_veiculo">
+                            Não possuo veículo particular
+                        </label>
+                        <label class="option radio-option">
+                            <input type="radio" name="vehicle_status" value="planeia_comprar">
+                            Planeio adquirir veículo nos próximos 12 meses
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Seção 2: Conhecimento sobre Veículos Elétricos -->
+            <div class="section" id="section2" style="display: none;">
+                <h2 class="section-title">🔋 Conhecimento sobre Veículos de Nova Energia</h2>
+                
+                <div class="question">
+                    <p class="question-text">5. Como avalia o seu conhecimento sobre veículos de nova energia (elétricos, híbridos)? <span class="required">*</span></p>
+                    <div class="options">
+                        <label class="option radio-option">
+                            <input type="radio" name="knowledge" value="muito_conhecedor" required>
+                            Muito conhecedor, acompanho as últimas tecnologias
+                        </label>
+                        <label class="option radio-option">
+                            <input type="radio" name="knowledge" value="conhecedor">
+                            Conhecedor, conheço as características básicas
+                        </label>
+                        <label class="option radio-option">
+                            <input type="radio" name="knowledge" value="geral">
+                            Conhecimento geral, ouvi falar mas não estou familiarizado
+                        </label>
+                        <label class="option radio-option">
+                            <input type="radio" name="knowledge" value="pouco">
+                            Pouco conhecedor, só sei que são veículos elétricos
+                        </label>
+                        <label class="option radio-option">
+                            <input type="radio" name="knowledge" value="nada">
+                            Completamente desconhecedor
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <p class="question-text">6. Quais considera serem as principais vantagens dos veículos elétricos? (Pode selecionar várias opções) <span class="required">*</span></p>
+                    <div class="options">
+                        <label class="option checkbox-option">
+                            <input type="checkbox" name="advantages" value="ambiental">
+                            Ambientalmente amigáveis, reduzem emissões
+                        </label>
+                        <label class="option checkbox-option">
+                            <input type="checkbox" name="advantages" value="custo_baixo">
+                            Custos de utilização baixos (eletricidade vs combustível)
+                        </label>
+                        <label class="option checkbox-option">
+                            <input type="checkbox" name="advantages" value="subsidios">
+                            Subsídios governamentais e benefícios fiscais
+                        </label>
+                        <label class="option checkbox-option">
+                            <input type="checkbox" name="advantages" value="silencioso">
+                            Silenciosos, boa experiência de condução
+                        </label>
+                        <label class="option checkbox-option">
+                            <input type="checkbox" name="advantages" value="tecnologia">
+                            Forte sentido tecnológico, alto grau de inteligência
+                        </label>
+                        <label class="option checkbox-option">
+                            <input type="checkbox" name="advantages" value="manutencao">
+                            Custos de manutenção baixos
+                        </label>
+                        <label class="option checkbox-option">
+                            <input type="checkbox" name="advantages" value="outro">
+                            Outro:
+                            <input type="text" class="text-input" name="advantages_outro" placeholder="Especifique" style="margin-top: 5px; width: 100%;">
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <p class="question-text">7. Quais são as suas principais preocupações sobre a compra de um veículo elétrico? (Pode selecionar várias opções) <span class="required">*</span></p>
+                    <div class="options">
+                        <label class="option checkbox-option">
+                            <input type="checkbox" name="concerns" value="autonomia">
+                            Autonomia insuficiente
+                        </label>
+                        <label class="option checkbox-option">
+                            <input type="checkbox" name="concerns" value="carregamento">
+                            Infraestrutura de carregamento inadequada
+                        </label>
+                        <label class="option checkbox-option">
+                            <input type="checkbox" name="concerns" value="preco">
+                            Preço de compra elevado
+                        </label>
+                        <label class="option checkbox-option">
+                            <input type="checkbox" name="concerns" value="bateria">
+                            Vida útil da bateria e custos de substituição
+                        </label>
+                        <label class="option checkbox-option">
+                            <input type="checkbox" name="concerns" value="valorizacao">
+                            Taxa de valorização de veículos usados
+                        </label>
+                        <label class="option checkbox-option">
+                            <input type="checkbox" name="concerns" value="marca">
+                            Reconhecimento insuficiente da marca
+                        </label>
+                        <label class="option checkbox-option">
+                            <input type="checkbox" name="concerns" value="servico">
+                            Rede de serviço pós-venda
+                        </label>
+                        <label class="option checkbox-option">
+                            <input type="checkbox" name="concerns" value="outro">
+                            Outro:
+                            <input type="text" class="text-input" name="concerns_outro" placeholder="Especifique" style="margin-top: 5px; width: 100%;">
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Seção 3: ICAR V23 Específico -->
+            <div class="section" id="section3" style="display: none;">
+                <h2 class="section-title">🚗 ICAR V23 - Novo Veículo Elétrico</h2>
+                
+                <div class="info-box">
+                    <p><strong>Sobre o ICAR V23:</strong> Veículo elétrico com autonomia de 450+ km, design moderno, preço entre 35.000-45.000€, garantia de 5 anos/100.000 km.</p>
+                </div>
+                
+                <div class="question">
+                    <p class="question-text">8. Já ouviu falar da marca ICAR? <span class="required">*</span></p>
+                    <div class="options">
+                        <label class="option radio-option">
+                            <input type="radio" name="icar_knowledge" value="muito" required>
+                            Sim, conheço muito bem
+                        </label>
+                        <label class="option radio-option">
+                            <input type="radio" name="icar_knowledge" value="pouco">
+                            Sim, mas conheço pouco
+                        </label>
+                        <label class="option radio-option">
+                            <input type="radio" name="icar_knowledge" value="nome">
+                            Já ouvi o nome
+                        </label>
+                        <label class="option radio-option">
+                            <input type="radio" name="icar_knowledge" value="nunca">
+                            Nunca ouvi falar
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <p class="question-text">9. Após conhecer as informações básicas do ICAR V23, qual é a sua primeira impressão? <span class="required">*</span></p>
+                    <div class="options">
+                        <label class="option radio-option">
+                            <input type="radio" name="first_impression" value="muito_interessado" required>
+                            Muito interessado, quero saber mais
+                        </label>
+                        <label class="option radio-option">
+                            <input type="radio" name="first_impression" value="interessado">
+                            Interessado, posso acompanhar
+                        </label>
+                        <label class="option radio-option">
+                            <input type="radio" name="first_impression" value="indiferente">
+                            Indiferente, sem sensação especial
+                        </label>
+                        <label class="option radio-option">
+                            <input type="radio" name="first_impression" value="pouco_interessado">
+                            Pouco interessado
+                        </label>
+                        <label class="option radio-option">
+                            <input type="radio" name="first_impression" value="desinteressado">
+                            Completamente desinteressado
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <p class="question-text">10. Quais características do ICAR V23 mais o atraem? (Pode selecionar várias opções)</p>
+                    <div class="options">
+                        <label class="option checkbox-option">
+                            <input type="checkbox" name="icar_features" value="design">
+                            Design moderno e minimalista
+                        </label>
+                        <label class="option checkbox-option">
+                            <input type="checkbox" name="icar_features" value="autonomia">
+                            Autonomia superior a 450 km
+                        </label>
+                        <label class="option checkbox-option">
+                            <input type="checkbox" name="icar_features" value="tecnologia">
+                            Tecnologia e conectividade
+                        </label>
+                        <label class="option checkbox-option">
+                            <input type="checkbox" name="icar_features" value="preco">
+                            Preço competitivo (35.000-45.000€)
+                        </label>
+                        <label class="option checkbox-option">
+                            <input type="checkbox" name="icar_features" value="espaco">
+                            Espaço familiar
+                        </label>
+                        <label class="option checkbox-option">
+                            <input type="checkbox" name="icar_features" value="ecologico">
+                            Materiais ecológicos
+                        </label>
+                        <label class="option checkbox-option">
+                            <input type="checkbox" name="icar_features" value="garantia">
+                            Garantia de 5 anos/100.000 km
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Seção 4: Informações de Contacto -->
+            <div class="section" id="section4" style="display: none;">
+                <h2 class="section-title">📞 Informações de Contacto (Opcional)</h2>
+                
+                <div class="info-box">
+                    <p><strong>Confidencialidade:</strong> As suas informações de contacto serão usadas apenas para enviar resultados da pesquisa e, se autorizado, para convites para test drives ou eventos. Não partilharemos os seus dados com terceiros.</p>
+                </div>
+                
+                <div class="question">
+                    <p class="question-text">11. Nome (opcional)</p>
+                    <input type="text" class="text-input" name="name" placeholder="O seu nome">
+                </div>
+                
+                <div class="question">
+                    <p class="question-text">12. E-mail (opcional)</p>
+                    <input type="email" class="text-input" name="email" placeholder="seu.email@exemplo.com">
+                    <p style="font-size: 14px; color: #666; margin-top: 5px;">Para receber resultados da pesquisa e informações sobre o ICAR V23</p>
+                </div>
+                
+                <div class="question">
+                    <p class="question-text">13. Número de telefone (opcional)</p>
+                    <input type="tel" class="text-input" name="phone" placeholder="+351 XXX XXX XXX">
+                    <p style="font-size: 14px; color: #666; margin-top: 5px;">Para agendar test drives quando disponível</p>
+                </div>
+                
+                <div class="question">
+                    <p class="question-text">14. Estaria interessado em participar num test drive do ICAR V23 quando disponível em Portugal?</p>
+                    <div class="options">
+                        <label class="option radio-option">
+                            <input type="radio" name="test_drive" value="sim">
+                            Sim, definitivamente
+                        </label>
+                        <label class="option radio-option">
+                            <input type="radio" name="test_drive" value="talvez">
+                            Talvez, dependendo da localização
+                        </label>
+                        <label class="option radio-option">
+                            <input type="radio" name="test_drive" value="nao">
+                            Não, obrigado
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <p class="question-text">15. Algum comentário ou sugestão adicional?</p>
+                    <textarea class="text-input" name="comments" rows="4" placeholder="Partilhe os seus pensamentos..."></textarea>
+                </div>
+            </div>
+            
+            <!-- Agradecimento -->
+            <div class="section thank-you" id="thankYou" style="display: none;">
+                <h2>🎉 Obrigado pela sua participação!</h2>
+                <p style="font-size: 18px; margin-bottom: 20px;">A sua opinião é muito valiosa para nós.</p>
+                <div class="info-box" style="max-width: 500px; margin: 0 auto 30px;">
+                    <p><strong>Prémio de participação:</strong> Todos os participantes habilitam-se a um sorteio de 10 cartões-presente de 50€.</p>
+                    <p><strong>Resultados:</strong> Se forneceu o seu e-mail, receberá os resultados da pesquisa em maio de 2026.</p>
+                </div>
+                <p style="font-size: 16px; color: #666;">
+                    Equipe de Pesquisa de Mercado ICAR V23<br>
+                    Contacto: pesquisa@icar-v23.pt
+                </p>
+            </div>
+            
+            <!-- Navegação -->
+            <div class="navigation" id="navigation">
+                <button type="button" class="btn btn-secondary" id="prevBtn" disabled>Anterior</button>
+                <button type="button" class="btn" id="nextBtn">Próximo</button>
+            </div>
+            
+            <div class="privacy-notice">
+                <p>🔒 Os seus dados são confidenciais e serão utilizados apenas para fins de pesquisa. Ao submeter este questionário, concorda com a nossa <a href="#" style="color: #1e3c72;">Política de Privacidade</a>.</p>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Configuração do questionário
+        const sections = ['section1', 'section2', 'section3', 'section4'];
+        let currentSection = 0;
+        
+        // Elementos DOM
+        const progressBar = document.getElementById('progress');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const form = document.getElementById('surveyForm');
+        
+        // Atualizar progresso
+        function updateProgress() {
+            const progress = ((currentSection + 1) / sections.length) * 100;
+            progressBar.style.width = `${progress}%`;
+            
+            // Atualizar botões
+            prevBtn.disabled = currentSection === 0;
+            
+            if (currentSection === sections.length - 1) {
+                nextBtn.textContent = 'Submeter';
+                nextBtn.type = 'submit';
+            } else {
+                nextBtn.textContent = 'Próximo';
+                nextBtn.type = 'button';
+            }
+        }
+        
+        // Mostrar seção atual
+        function showCurrentSection() {
+            // Esconder todas as seções
+            sections.forEach(sectionId => {
+                document.getElementById(sectionId).style.display = 'none';
+            });
+            
+            // Mostrar seção atual
+            document.getElementById(sections[currentSection]).style.display = 'block';
+            
+            updateProgress();
+        }
+        
+        // Validar seção atual
+        function validateCurrentSection() {
+            const currentSectionElement = document.getElementById(sections[currentSection]);
+            const requiredInputs = currentSectionElement.querySelectorAll('[required]');
+            
+            for (let input of requiredInputs) {
+                if (input.type === 'checkbox' || input.type === 'radio') {
+                    const name = input.name;
+                    const checked = currentSectionElement.querySelectorAll(`input[name="${name}"]:checked`).length > 0;
+                    if (!checked) return false;
+                } else if (input.type === 'text' || input.type === 'email' || input.type === 'tel') {
+                    if (!input.value.trim()) return false;
+                }
+            }
+            
+            return true;
+        }
+        
+        // Event Listeners
+        nextBtn.addEventListener('click', function(e) {
+            if (!validateCurrentSection()) {
+                alert('Por favor, responda a todas as questões obrigatórias antes de continuar.');
+                return;
+            }
+            
+            if (currentSection < sections.length - 1) {
+                currentSection++;
+                showCurrentSection();
+            } else {
+                // Submeter formulário
+                e.preventDefault();
+                submitForm();
+            }
+        });
+        
+        prevBtn.addEventListener('click', function() {
+            if (currentSection > 0) {
+                currentSection--;
+                showCurrentSection();
+            }
+        });
+        
+        // Submissão do formulário
+        function submitForm() {
+            // Coletar dados
+            const formData = new FormData(form);
+            const data = {};
+            
+            for (let [key, value] of formData.entries()) {
+                if (data[key]) {
+                    if (Array.isArray(data[key])) {
+                        data[key].push(value);
+                    } else {
+                        data[key] = [data[key], value];
+                    }
+                } else {
+                    data[key] = value;
+                }
+            }
+            
+            // Aqui normalmente enviaria para um servidor
+            // Por agora, apenas mostramos mensagem de sucesso
+            
+            // Esconder formulário e mostrar agradecimento
+            document.querySelectorAll('.section').forEach(section => {
+                section.style.display = 'none';
+            });
+            document.getElementById('thankYou').style.display = 'block';
+            document.getElementById('navigation').style.display = 'none';
+            
+            // Log dos dados (em produção, enviar para servidor)
+            console.log('Dados do questionário:', data);
+            
+            // Aqui poderia adicionar código para enviar para:
+            // 1. Google Sheets via API
+            // 2. Base de dados
+            // 3. Serviço de email marketing
+        }
+        
+        // Inicializar
+        showCurrentSection();
+        
+        // Melhorar UX para checkboxes/radios
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function(e) {
+                if (e.target.tagName === 'INPUT') return;
+                
+                const input = this.querySelector('input');
+                if (input) {
+                    if (input.type === 'checkbox') {
+                        input.checked = !input.checked;
+                    } else if (input.type === 'radio') {
+                        input.checked = true;
+                    }
+                    
+                    // Disparar evento change
+                    input.dispatchEvent(new Event('change', { bubbles: true }));
+                }
+            });
+        });
+        
+        // Adicionar classe selected para opções selecionadas
+        document.addEventListener('change', function(e) {
+            if (e.target.type === 'checkbox' || e.target.type === 'radio') {
+                const option = e.target.closest('.option');
+                if (option) {
+                    if (e.target.checked) {
+                        option.classList.add('selected');
+                    } else {
+                        option.classList.remove('selected');
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
